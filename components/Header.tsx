@@ -10,24 +10,76 @@ interface HeaderProps {
   title?: string;
 }
 
+// const categories: CategoryNode[] = [
+//   {
+//     label: "Women's Fashion",
+//     icon: <Image className="size-4" />,
+//     children: [
+//       { label: "Blouse", icon: <Image /> },
+//       { label: "Skirt", icon: <Video /> },
+//       { label: "Shorts", icon: <Music /> },
+//     ],
+//   },
+//   {
+//     label: "Document Type",
+//     icon: <FileText className="size-4" />,
+//     children: [
+//       { label: "Text Document" },
+//       { label: "Spreadsheet" },
+//       { label: "Presentation" },
+//       { label: "Form" },
+//     ],
+//   },
+// ];
+
 const categories: CategoryNode[] = [
   {
-    label: "Women's Fashion",
-    icon: <Image className="size-4" />,
+    label: "Products",
     children: [
-      { label: "Blouse", icon: <Image /> },
-      { label: "Skirt", icon: <Video /> },
-      { label: "Shorts", icon: <Music /> },
-    ],
-  },
-  {
-    label: "Document Type",
-    icon: <FileText className="size-4" />,
-    children: [
-      { label: "Text Document" },
-      { label: "Spreadsheet" },
-      { label: "Presentation" },
-      { label: "Form" },
+      {
+        label: "Women",
+        children: [
+          {
+            label: "Clothing",
+            children: [
+              { label: "Dresses" },
+              { label: "Tops" },
+              { label: "Bottoms" },
+            ],
+          },
+        ],
+      },
+      {
+        label: "Men",
+        children: [
+          {
+            label: "Clothing",
+            children: [
+              {
+                label: "Clothing",
+                children: [
+                  {
+                    label: "Clothing",
+                    children: [
+                      { label: "Dresses" },
+                      { label: "Tops" },
+                      { label: "Bottoms" },
+                    ],
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            label: "Underwear",
+            children: [
+              { label: "Dresses" },
+              { label: "Tops" },
+              { label: "Bottoms" },
+            ],
+          },
+        ],
+      },
     ],
   },
 ];
