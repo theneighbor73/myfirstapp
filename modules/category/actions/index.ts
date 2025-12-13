@@ -40,15 +40,6 @@ export async function createCategory({
 
   // Top-level category → no relations
   if (levelType === "top") {
-    await db.categoryRelation.create({
-      data: {
-        parentId: category.id,
-        childId: category.id,
-        depth: 1,
-        path: category.slug,
-      },
-    });
-
     revalidatePath("/admin/category-creation");
 
     return category;
@@ -57,6 +48,25 @@ export async function createCategory({
   const relations = await db.categoryRelation.findMany({
     where: { id: { in: parentRelationIds } },
   });
+
+  if (relations.length === 0) {
+    const topParents = await db.category.findMany({
+      where: { id: { in: parentRelationIds } },
+    });
+
+    await db.categoryRelation.createMany({
+      data: topParents.map((r) => ({
+        parentId: r.id,
+        childId: category.id,
+        depth: 2,
+        path: `${r.slug}/${slug}`,
+      })),
+    });
+
+    revalidatePath("/admin/category-creation");
+
+    return category;
+  }
 
   await db.categoryRelation.createMany({
     data: relations.map((r) => ({
@@ -72,7 +82,7 @@ export async function createCategory({
 }
 
 export type ParentCategoryDTO = {
-  id: string; // CategoryRelation.id
+  id: string; // CategoryRelation.id or Category.id for top-level
   label: string; // "Women's > Clothes"
   childId: string; // category that will receive children
 };
@@ -108,8 +118,6 @@ export async function getParentCategories(): Promise<ParentCategoryDTO[]> {
     childId: "",
     label: cat.name,
   }));
-
-  console.log("all", [...topOptions, ...relationOptions]);
 
   return [...topOptions, ...relationOptions];
 }

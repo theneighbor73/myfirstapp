@@ -113,5 +113,5 @@ model CategoryRelation {
   parent    Category @relation("Parent", fields: [parentId], references: [id])
   child     Category @relation("Child", fields: [childId], references: [id])
 
-  @@unique([parentId, childId, path])
+  @@unique([path])
 }
