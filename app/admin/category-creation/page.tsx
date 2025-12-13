@@ -1,7 +1,11 @@
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
-import { createCategory, getParentCategories } from "@/modules/product/actions";
+import {
+  createCategory,
+  getParentCategories,
+} from "@/modules/category/actions";
+import { useCategories } from "@/modules/category/hooks";
 
 export default function CategoryCreationPage() {
   const [isPending, setIsPending] = useState(false);
@@ -11,6 +15,8 @@ export default function CategoryCreationPage() {
   const [selectedParents, setSelectedParents] = useState<string[]>([]);
   const [parents, setParents] = useState<{ id: string; label: string }[]>([]);
   const [isLoadingParents, setIsLoadingParents] = useState(true);
+
+  const { refreshCategories } = useCategories();
 
   const loadParents = async () => {
     setIsLoadingParents(true);
@@ -33,6 +39,8 @@ export default function CategoryCreationPage() {
         levelType,
         parentRelationIds: levelType === "sub" ? selectedParents : [],
       });
+
+      await refreshCategories();
     } finally {
       setIsPending(false);
       // Optional UX improvements

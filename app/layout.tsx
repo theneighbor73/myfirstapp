@@ -5,6 +5,7 @@ import { auth } from "@/auth";
 import { SessionProvider } from "next-auth/react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { CategoryProvider } from "@/modules/category/hooks";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -34,9 +35,11 @@ export default async function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <SessionProvider session={session}>
-          <Header title="Welcome to My App" />
-          {children}
-          <Footer />
+          <CategoryProvider>
+            <Header title="Welcome to My App" />
+            {children}
+            <Footer />
+          </CategoryProvider>
         </SessionProvider>
       </body>
     </html>

@@ -45,43 +45,6 @@ export async function createCategory({
     return category;
   }
 
-  // Fetch parent relations to build depth + path
-  //   const parentRelations = await db.categoryRelation.findMany({
-  //     where: {
-  //       childId: { in: parentIds },
-  //     },
-  //     orderBy: {
-  //       depth: "desc",
-  //     },
-  //   });
-
-  //   for (const parentId of parentIds) {
-  //     const parentPathRelation = parentRelations.find(
-  //       (r) => r.childId === parentId
-  //     );
-
-  //     const depth = parentPathRelation ? parentPathRelation.depth + 1 : 2;
-
-  //     const parentCategory = await db.category.findUnique({
-  //       where: { id: parentId },
-  //     });
-
-  //     if (!parentCategory) continue;
-
-  //     const path = parentPathRelation
-  //       ? `${parentPathRelation.path}/${slug}`
-  //       : `${parentCategory.slug}/${slug}`;
-
-  //     await db.categoryRelation.create({
-  //       data: {
-  //         parentId,
-  //         childId: category.id,
-  //         depth,
-  //         path,
-  //       },
-  //     });
-  //   }
-
   const relations = await db.categoryRelation.findMany({
     where: { id: { in: parentRelationIds } },
   });
@@ -106,16 +69,6 @@ export type ParentCategoryDTO = {
 };
 
 export async function getParentCategories(): Promise<ParentCategoryDTO[]> {
-  //   const categories = await db.category.findMany({
-  //     orderBy: { name: "asc" },
-  //   });
-
-  //   // For now: just flat labels (later we’ll add hierarchy paths)
-  //   return categories.map((c) => ({
-  //     id: c.id,
-  //     label: c.name,
-  //   }));
-
   const relations = await db.categoryRelation.findMany({
     include: {
       parent: true,
@@ -147,5 +100,32 @@ export async function getParentCategories(): Promise<ParentCategoryDTO[]> {
     label: cat.name,
   }));
 
+  console.log("all", [...topOptions, ...relationOptions]);
+
   return [...topOptions, ...relationOptions];
+}
+
+export async function getParentCategoriesForDropDown(): Promise<
+  ParentCategoryDTO[]
+> {
+  const relations = await db.categoryRelation.findMany({
+    include: {
+      parent: true,
+      child: true,
+    },
+    orderBy: {
+      path: "asc",
+    },
+  });
+
+  const relationOptions = relations.map((r) => ({
+    id: r.id, // IMPORTANT: relation id
+    childId: r.childId, // where the new category attaches
+    label: r.path
+      .split("/")
+      .map((s) => s.charAt(0).toUpperCase() + s.slice(1))
+      .join(" > "),
+  }));
+
+  return relationOptions;
 }

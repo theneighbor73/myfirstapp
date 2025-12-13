@@ -1,90 +1,17 @@
+"use client";
+
 import UserButton from "@/modules/auth/components/user-button";
 import { User } from "lucide-react";
 import Navbar from "./Navbar";
-import { Image, Music, Video, FileText } from "lucide-react";
-import CategoryDropdown, {
-  CategoryNode,
-} from "@/modules/product/components/CategoryDropdownTest";
+import CategoryDropdown from "@/modules/category/components/CategoryDropdown";
 
 interface HeaderProps {
   title?: string;
 }
-
-// const categories: CategoryNode[] = [
-//   {
-//     label: "Women's Fashion",
-//     icon: <Image className="size-4" />,
-//     children: [
-//       { label: "Blouse", icon: <Image /> },
-//       { label: "Skirt", icon: <Video /> },
-//       { label: "Shorts", icon: <Music /> },
-//     ],
-//   },
-//   {
-//     label: "Document Type",
-//     icon: <FileText className="size-4" />,
-//     children: [
-//       { label: "Text Document" },
-//       { label: "Spreadsheet" },
-//       { label: "Presentation" },
-//       { label: "Form" },
-//     ],
-//   },
-// ];
-
-const categories: CategoryNode[] = [
-  {
-    label: "Products",
-    children: [
-      {
-        label: "Women",
-        children: [
-          {
-            label: "Clothing",
-            children: [
-              { label: "Dresses" },
-              { label: "Tops" },
-              { label: "Bottoms" },
-            ],
-          },
-        ],
-      },
-      {
-        label: "Men",
-        children: [
-          {
-            label: "Clothing",
-            children: [
-              {
-                label: "Clothing",
-                children: [
-                  {
-                    label: "Clothing",
-                    children: [
-                      { label: "Dresses" },
-                      { label: "Tops" },
-                      { label: "Bottoms" },
-                    ],
-                  },
-                ],
-              },
-            ],
-          },
-          {
-            label: "Underwear",
-            children: [
-              { label: "Dresses" },
-              { label: "Tops" },
-              { label: "Bottoms" },
-            ],
-          },
-        ],
-      },
-    ],
-  },
-];
+import { useCategories } from "@/modules/category/hooks";
 
 export default function Header({ title = "My App" }: HeaderProps) {
+  const { categories } = useCategories();
   return (
     <header className="bg-white">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-8 px-4 sm:px-6 lg:px-8">
