@@ -40,6 +40,15 @@ export async function createCategory({
 
   // Top-level category → no relations
   if (levelType === "top") {
+    await db.categoryRelation.create({
+      data: {
+        parentId: category.id,
+        childId: category.id,
+        depth: 1,
+        path: category.slug,
+      },
+    });
+
     revalidatePath("/admin/category-creation");
 
     return category;
